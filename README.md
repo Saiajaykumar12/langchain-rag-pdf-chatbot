@@ -1,25 +1,68 @@
-# RAG PDF Chatbot — LangChain + OpenAI
+# LangGraph Agentic RAG System
 
-Ask any question from any PDF document 
-using AI. No manual searching needed.
+An autonomous multi-agent system that plans what to retrieve, retrieves it, reasons over the result, and responds — without human steps in between.
 
-## How It Works
-1. Upload any PDF document
-2. Document gets split into chunks
-3. Chunks stored as vector embeddings
-4. Ask question in plain English
-5. AI retrieves relevant chunks and answers
+## What makes this agentic (not just RAG)
 
-## Tech Stack
-- LangChain
-- OpenAI GPT
-- Vector Embeddings
+Basic RAG: question → retrieve → answer (one fixed path)
+
+This system: question → agent decides retrieval strategy → retrieves → evaluates quality → re-retrieves if needed → synthesises → answers
+
+The agent can use web search OR document retrieval depending on what the question needs. It chooses. That's the difference.
+
+## Architecture
+
+```
+User question
+     ↓
+ LangGraph agent (state machine)
+     ↓
+ Route: web search OR document retrieval
+     ↓
+ Retrieve chunks / search results
+     ↓
+ Evaluate relevance
+     ↓
+ Re-route if low quality (self-correcting loop)
+     ↓
+ Synthesise and respond
+```
+
+## Files
+
+| File | What it does |
+|------|-------------|
+| `agentic_rag.ipynb` | Main agentic RAG system — start here |
+| `rag_agent.py` | Python script version of the RAG agent |
+| `qna_chatbot_using_langgraph.py` | QnA chatbot with memory using LangGraph |
+| `google_search_engine.py` | Web search tool integration |
+| `basic_langgraph.ipynb` | LangGraph fundamentals (nodes, edges, state) |
+| `basic_agents.ipynb` | Agent building basics |
+
+## Tech stack
+
+- LangGraph (agent orchestration, state machine)
+- LangChain (LLM chains, document loaders)
+- OpenAI GPT-4o (reasoning)
+- Groq LLaMA (fast inference)
 - Python
-- Jupyter Notebook
 
 ## Setup
+
+```bash
 pip install -r requirements.txt
+```
 
-Add your OPENAI_API_KEY in .env file
+Create a `.env` file:
+```
+OPENAI_API_KEY=your_key
+GROQ_API_KEY=your_key
+GOOGLE_API_KEY=your_key
+```
 
-Run rag_based_pdf_qna_bot.ipynb
+Run `agentic_rag.ipynb` in Jupyter or VS Code.
+
+## Related projects
+
+- [RAG PDF Chatbot](https://github.com/Saiajaykumar12/langchain-rag-pdf-chatbot) — basic RAG without the agent layer
+- [SQL AI Chatbot](https://github.com/Saiajaykumar12/sql-ai-chatbot-langchain) — natural language to SQL
