@@ -1,68 +1,68 @@
-# LangGraph Agentic RAG System
+# RAG PDF Chatbot — LangChain + OpenAI (Notebook Walkthrough)
 
-An autonomous multi-agent system that plans what to retrieve, retrieves it, reasons over the result, and responds — without human steps in between.
+A step-by-step notebook implementation of a RAG pipeline for PDF Q&A.
+Built as the foundation for the
+[Education RAG Chatbot](https://github.com/Saiajaykumar12/education-rag-chatbot)
+— a deployed Streamlit app using the same architecture.
 
-## What makes this agentic (not just RAG)
+## What This Covers
 
-Basic RAG: question → retrieve → answer (one fixed path)
+This notebook breaks down each stage of a RAG pipeline individually,
+making it easier to understand, debug, and modify each component:
 
-This system: question → agent decides retrieval strategy → retrieves → evaluates quality → re-retrieves if needed → synthesises → answers
+| Notebook | What It Covers |
+|----------|---------------|
+| `rag_load_document.ipynb` | PDF loading, text splitting, chunk inspection |
+| `rag_based_pdf_qna_bot.ipynb` | Embedding, vector store, retrieval chain, Q&A |
 
-The agent can use web search OR document retrieval depending on what the question needs. It chooses. That's the difference.
+## RAG Pipeline
+PDF Document
+↓
+PyPDFLoader — extract raw text
+↓
+RecursiveCharacterTextSplitter — chunk into segments
+↓
+OpenAI Embeddings — convert chunks to vectors
+↓
+FAISS Vector Store — index for similarity search
+↓
+User Question → similarity search → top-k chunks retrieved
 
-## Architecture
+## Project Structure
+langchain-rag-pdf-chatbot/
 
-```
-User question
-     ↓
- LangGraph agent (state machine)
-     ↓
- Route: web search OR document retrieval
-     ↓
- Retrieve chunks / search results
-     ↓
- Evaluate relevance
-     ↓
- Re-route if low quality (self-correcting loop)
-     ↓
- Synthesise and respond
-```
+├── rag_load_document.ipynb      # Stage 1: document loading and chunking
 
-## Files
+├── rag_based_pdf_qna_bot.ipynb  # Stage 2: full RAG Q&A pipeline
 
-| File | What it does |
-|------|-------------|
-| `agentic_rag.ipynb` | Main agentic RAG system — start here |
-| `rag_agent.py` | Python script version of the RAG agent |
-| `qna_chatbot_using_langgraph.py` | QnA chatbot with memory using LangGraph |
-| `google_search_engine.py` | Web search tool integration |
-| `basic_langgraph.ipynb` | LangGraph fundamentals (nodes, edges, state) |
-| `basic_agents.ipynb` | Agent building basics |
+├── rag_agent.py                 # Script version of the pipeline
 
-## Tech stack
+├── data_science_syllabus.pdf    # Sample document for testing
 
-- LangGraph (agent orchestration, state machine)
-- LangChain (LLM chains, document loaders)
-- OpenAI GPT-4o (reasoning)
-- Groq LLaMA (fast inference)
-- Python
+├── requirements.txt
 
+└── README.md
 ## Setup
 
 ```bash
+git clone https://github.com/Saiajaykumar12/langchain-rag-pdf-chatbot
+cd langchain-rag-pdf-chatbot
 pip install -r requirements.txt
 ```
 
-Create a `.env` file:
-```
-OPENAI_API_KEY=your_key
-GROQ_API_KEY=your_key
-GOOGLE_API_KEY=your_key
-```
+Add your OpenAI API key to `.env`:
+OPENAI_API_KEY=your_key_here
+Then open either notebook in Jupyter and run cell by cell.
 
-Run `agentic_rag.ipynb` in Jupyter or VS Code.
+## Key Concepts Demonstrated
 
-## Related projects
+- **Chunking strategy** — why chunk size and overlap matter for retrieval quality
+- **Embedding vs. generation models** — different models for different tasks
+- **Similarity search** — how FAISS finds relevant context from thousands of chunks
+- **Prompt engineering** — how the retrieved context is injected into the LLM prompt
 
-- [RAG PDF Chatbot](https://github.com/Saiajaykumar12/langchain-rag-pdf-chatbot) — basic RAG without the agent layer
-- [SQL AI Chatbot](https://github.com/Saiajaykumar12/sql-ai-chatbot-langchain) — natural language to SQL
+## Related
+
+→ [Education RAG Chatbot](https://github.com/Saiajaykumar12/education-rag-chatbot)
+— deployed Streamlit version of this pipeline with multi-PDF support,
+chat history, and source citation UI
